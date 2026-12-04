@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Recent colorful glyph">
+  <title>Recent Colorful Glyph 64x64</title>
+  <defs>
+    <linearGradient id="recentGlyphArc" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="50%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="recentGlyphFace" x1="19" y1="19" x2="45" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+  </defs>
+
+  
+  <path d="M12.5 23.5C15.8 14.5 24.4 8.5 34.5 8.5C47.5 8.5 58 19 58 32C58 45 47.5 55.5 34.5 55.5C23.6 55.5 14.4 48.1 11.8 38.1" stroke="url(#recentGlyphArc)" stroke-width="4.6" stroke-linecap="round" />
+  <path d="M7.5 18.5L12.3 25L19.2 21" stroke="#F97316" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <circle cx="34.5" cy="32" r="14.5" fill="url(#recentGlyphFace)" stroke="#64748B" stroke-width="1.4" />
+  
+  <path d="M34.5 23.5V32.3L40.5 36" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="34.5" cy="32" r="2.4" fill="#EC4899" />
+</svg>

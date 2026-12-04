@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="Dictionary colorful glyph">
+  <title>Dictionary Colorful Glyph 64x64</title>
+  <defs>
+    <linearGradient id="dictGlyphCover" x1="12" y1="8" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="dictGlyphSpine" x1="12" y1="8" x2="20" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#991B1B" />
+    </linearGradient>
+    <linearGradient id="dictGlyphPages" x1="18" y1="45" x2="50" y2="53" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="12" y="8" width="40" height="47" rx="7" fill="url(#dictGlyphCover)" />
+  
+  <path d="M18 45.5H50V50.5C50 52.43 48.43 54 46.5 54H18V45.5Z" fill="url(#dictGlyphPages)" />
+  <line x1="21" y1="49.8" x2="47.5" y2="49.8" stroke="#64748B" stroke-width="1.3" stroke-linecap="round" />
+  
+  <path d="M12 15C12 11.134 15.134 8 19 8H20.5V55H19C15.134 55 12 51.866 12 48V15Z" fill="url(#dictGlyphSpine)" />
+  
+  <path d="M40 8H46.5V22L43.25 19.2L40 22V8Z" fill="#2563EB" />
+  
+  <text x="35.5" y="34.5" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="21" font-weight="900" fill="#1E1B4B" text-anchor="middle">A</text>
+</svg>

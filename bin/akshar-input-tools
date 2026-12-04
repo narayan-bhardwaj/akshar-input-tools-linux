@@ -1,0 +1,16 @@
+#!/bin/bash
+export LD_LIBRARY_PATH="$HOME/.local/lib:$LD_LIBRARY_PATH"
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+REPO_DIR="$(cd "$(dirname "$SCRIPT_PATH")/.." && pwd)"
+
+if [ -d "$REPO_DIR" ]; then
+    cd "$REPO_DIR"
+    if [ -f "$REPO_DIR/src/main.py" ]; then
+        exec python3 "$REPO_DIR/src/main.py" "$@"
+    else
+        exec python3 -m src.app "$@"
+    fi
+else
+    echo "Error: Akshar source repository directory not found ($REPO_DIR)." >&2
+    exit 1
+fi

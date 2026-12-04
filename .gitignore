@@ -1,0 +1,38 @@
+# Out-of-source build outputs (core, fcitx5, tools) & packaging dirs
+build/
+dist/
+
+# Compiled C++ objects & shared libraries (if built outside build/)
+*.o
+*.so
+*.so.*
+tools/marisa_dict_compiler
+
+# Generated dictionary artifacts (in build/data/ by default; keep root/data patterns as fallback)
+hindi_dict.bin
+hindi_lexicon.tsv
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Release packages
+*.deb
+*.rpm
+*.pkg.tar.zst
+*.AppImage
+*.tar.gz
+*.tar.xz
+
+# Runtime DBs, logs & editor temp files
+*.sqlite3
+*.log
+*.swp
+*.swo
+.vscode/
+.idea/
+.DS_Store

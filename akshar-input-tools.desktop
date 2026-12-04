@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Akshar Input Tools
+GenericName=Indic Transliteration
+Comment=Type phonetically in Hindi and other Indic languages with a real-time suggestion box
+Exec=akshar-input-tools
+Icon=akshar-input-tools
+Terminal=false
+Type=Application
+Categories=Utility;TextEditor;
+Keywords=akshar;input;tools;google;hindi;transliteration;indic;typing;
+StartupNotify=true
+StartupWMClass=org.narayan.akshar_input_tools
