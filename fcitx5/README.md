@@ -1,99 +1,60 @@
 # Akshar Input Tools for Fcitx 5 (अक्षर इनपुट टूल्स - Fcitx5)
 
-A native, lightweight system-wide **Fcitx 5 Input Method Engine** for phonetic transliteration in Hindi and other Indic languages. It brings Google Input Tools transliteration and real-time floating **Suggestion Box** directly into every application on Linux (browsers, text editors, chat apps, terminals, office suites, etc.).
+A native, lightweight system-wide **Fcitx 5 Input Method Engine** for phonetic transliteration in Hindi and other Indic languages across Linux applications (browsers, text editors, chat apps, terminals, office suites, etc.).
 
-Powered by local SQLite offline caching shared with the standalone Akshar GTK app.
+Powered by the shared C++20 `libakshar.so` core library: local SQLite recents cache, per-language MARISA Trie dictionaries (`dicts/<code>.bin`, currently `hi.bin` for Hindi), per-language syllable rules (`core/src/rules/hi_rules.cpp`), and optional debounced Google Input Tools API suggestions (toggleable in the GTK 4 app Preferences).
 
 ---
 
 ## ✨ Features
 
-- **System-Wide Floating Suggestion Box**: As you type English phonetics anywhere on Linux (e.g. `namaste`), Fcitx 5's native candidate popup window appears right at your cursor with 5 candidates (e.g. `1. नमस्ते  2. नमसते  3. नामस्ते ...`).
-- **Identical Keyboard Shortcuts**:
-  - **`Space`**: Commits candidate #1 (default) + space.
-  - **`1` - `5`**: Commits that numbered candidate directly.
+- **System-Wide Floating Suggestion Box**: As you type English phonetics anywhere on Linux (e.g. `namaste`), Fcitx 5's native vertical candidate popup appears right at your cursor.
+- **Keyboard Shortcuts**:
+  - **`Space`**: Commits the highlighted candidate (default #1) + space.
+  - **`1` – `9` / `0`**: Commits candidates #1–#10 directly + space.
   - **`Down / Up Arrow`**: Highlights and navigates candidates in the suggestion box.
-  - **`Enter`**: Commits the currently selected candidate.
-  - **`Escape`**: Dismisses the suggestions and keeps the raw English word.
-  - **`Ctrl + G` or `F12`**: Instant in-engine toggle between Transliteration Mode and Normal English typing.
-- **Shared Zero-Latency SQLite Cache**:
-  - Uses the same cache database at `~/.cache/akshar-input-tools/cache.sqlite3` as the Akshar GTK app.
-  - Previously typed words transliterate instantaneously with zero network latency, even completely offline.
-- **13 Indic Languages Supported**:
-  - Hindi (हिंदी), Marathi (मराठी), Gujarati (ગુજરાતી), Bengali (বাংলা), Punjabi (ਪੰਜਾਬੀ), Tamil (தமிழ்), Telugu (తెలుగు), Kannada (ಕನ್ನಡ), Malayalam (മലയാളം), Urdu (اردو), Nepali (नेपाली), Sanskrit (संस्कृतम्), Odia (ଓଡ଼ିଆ).
-- **Wayland & X11 Native**: Built upon Fcitx 5's native C++ architecture, rendering seamlessly across all Wayland compositors (GNOME, KDE Plasma, Sway, Hyprland) and X11 desktop environments.
+  - **`Enter`**: Commits the currently selected candidate + space (and triggers emoji suggestions).
+  - **`Escape`**: Dismisses the suggestions and commits the raw English word + space.
+  - **`Ctrl + G` or `F12`**: Instant toggle between Transliteration Mode and regular English typing.
+- **Shared SQLite Recents Cache**:
+  - Uses `~/.cache/akshar-input-tools/cache.sqlite3` (or `$XDG_CACHE_HOME/akshar-input-tools/cache.sqlite3`), shared with the GTK 4 desktop app.
+- **Wayland & X11 Native**: Uses Fcitx 5's native C++ plugin architecture with accent-synced `akshar-light` and `akshar-dark` vertical candidate themes.
 
 ---
 
 ## 🚀 Installation
 
-### 1. Ensure Fcitx 5 is installed
-
-If you don't have Fcitx 5 installed on your Linux system yet, install it via your distribution package manager:
-
-- **Arch Linux / CachyOS / Manjaro**:
-  ```bash
-  sudo pacman -S fcitx5 fcitx5-gtk fcitx5-qt
-  ```
-
-- **Ubuntu / Debian / Linux Mint**:
-  ```bash
-  sudo apt install fcitx5 fcitx5-frontend-gtk4 fcitx5-frontend-gtk3 fcitx5-frontend-qt5
-  ```
-
-- **Fedora**:
-  ```bash
-  sudo dnf install fcitx5 fcitx5-gtk fcitx5-qt
-  ```
-
-### 2. Configure Environment Variables (if not already set)
-
-Make sure applications route input through Fcitx. Add the following to `~/.profile`, `~/.bashrc`, or `/etc/environment`:
+Recommended: use the unified root installer from the repository root:
 
 ```bash
-export GTK_IM_MODULE=fcitx
-export QT_IM_MODULE=fcitx
-export XMODIFIERS=@im=fcitx
+./setup.sh --install-fcitx
+# or complete suite (GTK 4 app + Fcitx 5 IME):
+./setup.sh --install-all
 ```
 
-### 3. Build & Install Akshar Fcitx 5
-
-Run the automated installer script:
+Manual build from the repository root (after installing Fcitx 5, `libcurl`, `sqlite3`, and `marisa` dev packages):
 
 ```bash
-cd fcitx5
-./install.sh
+make -C core
+mkdir -p ~/.local/lib ~/.local/share/akshar/dicts ~/.local/share/akshar/emoji
+install -m 755 build/core/libakshar.so ~/.local/lib/libakshar.so
+python3 tools/build_dictionary.py --lang hi
+install -m 644 build/data/dicts/hi.bin ~/.local/share/akshar/dicts/hi.bin
+python3 tools/build_emoji_dict.py --lang all
+install -m 644 build/data/emoji/emoji_*.bin ~/.local/share/akshar/emoji/
+make -C fcitx5 && make -C fcitx5 install
 ```
 
-*(Or manually with `make && make install`. It installs directly to `~/.local/lib/fcitx5/` and `~/.local/share/fcitx5/` without needing root).*
-
-### 4. Enable in Fcitx 5
-
-Running `./setup.sh --install-fcitx` (or `./setup.sh --install-all`) automatically adds **Akshar (`akshar-hi`)** to `~/.config/fcitx5/profile` and activates it via D-Bus.
+`setup.sh` automatically configures `~/.config/fcitx5/profile` (preserving existing input methods), deploys `akshar-light` / `akshar-dark` themes, and starts Fcitx 5.
 
 ---
 
 ## ⌨️ How to Use
 
-1. Click into any text field or app (Firefox, Chrome, VS Code, LibreOffice, Discord, etc.).
-2. Switch to Akshar using your Fcitx trigger shortcut (default: **`Ctrl + Space`** or **`Super + Space`**).
-3. Type English phonetics (e.g., `kya haal hai`):
-   - Typing `kya` pops up:
-     ```
-     1. क्या  2. क्याा  3. किया  4. क्याे  5. kya
-     ```
-   - Press **`Space`** -> commits `क्या `.
-   - Type `haal` -> pops up:
-     ```
-     1. हाल  2. हल  3. हाल़  4. हाला  5. haal
-     ```
-   - Press **`Space`** -> commits `हाल `.
-   - Type `hai` -> pops up:
-     ```
-     1. है  2. हैं  3. हाई  4. हाय  5. hai
-     ```
-   - Press **`Space`** -> commits `है `.
-   - Result: **क्या हाल है **!
+1. Click into any text field or application.
+2. Switch to **Akshar (Hindi)** with **`Super + Space`** (or your configured Fcitx 5 trigger key).
+3. Type English phonetics (e.g. `namaste`, `bharat`, `kya haal hai`) and press **`Space`**, **`Enter`**, or **`1`–`9`/`0`** to commit.
+4. Use **`Ctrl + G`** or **`F12`** to toggle Akshar transliteration ON/OFF temporarily.
 
 ---
 
@@ -103,18 +64,17 @@ Running `./setup.sh --install-fcitx` (or `./setup.sh --install-all`) automatical
 fcitx5/
 ├── addon/
 │   └── akshar.conf               # Fcitx 5 addon registration
+├── headers/
+│   ├── akshar_engine.h           # Fcitx 5 InputMethodEngineV2 header
+│   └── akshar_state.h            # Per-window composition state header
 ├── inputmethod/
-│   ├── akshar-hi.conf            # Hindi
-│   ├── akshar-mr.conf            # Marathi
-│   ├── akshar-gu.conf            # Gujarati
-│   └── ... (13 languages)
+│   └── akshar-hi.conf            # Hindi input method definition (plugin registers 24 languages)
 ├── src/
-│   ├── akshar_cache.h/.cpp       # SQLite offline cache (shared with GTK app)
-│   ├── akshar_fetcher.h/.cpp     # Google Input Tools HTTPS client (libcurl)
-│   ├── akshar_state.h/.cpp       # Per-window composition state & suggestion box
-│   └── akshar_engine.h/.cpp      # Fcitx 5 InputMethodEngineV2 lifecycle & hooks
-├── Makefile                      # Standard Makefile
-├── build.sh                      # One-click build script
-├── install.sh                    # One-click installer & Fcitx reload script
+│   ├── akshar_state.cpp          # Per-window composition state, debouncing, candidate & emoji bar
+│   └── akshar_engine.cpp         # Fcitx 5 InputMethodEngineV2 lifecycle & hooks
+├── themes/
+│   ├── akshar-dark/              # Obsidian dark vertical candidate theme
+│   └── akshar-light/             # Clean light vertical candidate theme
+├── Makefile                      # Builds ../build/fcitx5/libakshar-fcitx5.so
 └── README.md                     # Documentation
 ```

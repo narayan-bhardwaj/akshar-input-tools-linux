@@ -1,103 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="A to Devanagari Pitch Black Liquid Glass Dark">
-  <title>A to Devanagari Pitch Black Liquid Glass 64x64</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="A to Devanagari">
+  <title>Akshar Input Tools</title>
   <defs>
-    
-    <clipPath id="lg-pitch-black-clip">
+    <clipPath id="ak-clip">
       <rect width="64" height="64" rx="16" />
     </clipPath>
-
-    
-    <linearGradient id="lgPitchBlackBase" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#07090E" />
-      <stop offset="40%" stop-color="#000000" />
-      <stop offset="100%" stop-color="#000000" />
+    <linearGradient id="ak-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="50%" stop-color="#0EA5E9" />
+      <stop offset="100%" stop-color="#10B981" />
     </linearGradient>
-
-    
-    <radialGradient id="lgPitchCyanSheen" cx="22%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    <radialGradient id="ak-sheen" cx="18%" cy="14%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="lgPitchMintSheen" cx="82%" cy="82%" r="52%">
-      <stop offset="0%" stop-color="#34D399" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
-    </radialGradient>
-
-    
-    <linearGradient id="lgPitchDome" x1="32" y1="0" x2="32" y2="23" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18" />
-      <stop offset="65%" stop-color="#BAE6FD" stop-opacity="0.04" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    <linearGradient id="ak-rim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CFFAFE" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0.74" />
     </linearGradient>
-
-    
-    <linearGradient id="lgPitchA" x1="12" y1="12" x2="23" y2="31" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="65%" stop-color="#E0F2FE" />
-      <stop offset="100%" stop-color="#7DD3FC" />
+    <linearGradient id="ak-key-top-a" x1="21" y1="7" x2="21" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B303C" />
+      <stop offset="58%" stop-color="#171A21" />
+      <stop offset="100%" stop-color="#0E1015" />
     </linearGradient>
-
-    
-    <linearGradient id="lgPitchDeva" x1="41" y1="12" x2="54" y2="31" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="60%" stop-color="#DCFCE7" />
-      <stop offset="100%" stop-color="#6EE7B7" />
+    <linearGradient id="ak-key-top-dev" x1="42" y1="28" x2="42" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272D36" />
+      <stop offset="58%" stop-color="#13171D" />
+      <stop offset="100%" stop-color="#0B0D11" />
     </linearGradient>
-
-    
-    <linearGradient id="lgPitchArrow" x1="27" y1="21" x2="37" y2="26" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#6EE7B7" />
+    <linearGradient id="ak-cap-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
-
-    
-    <linearGradient id="lgPitchDockFill" x1="8" y1="38" x2="56" y2="55" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.65" />
-      <stop offset="50%" stop-color="#0F172A" stop-opacity="0.72" />
-      <stop offset="100%" stop-color="#05070B" stop-opacity="0.92" />
+    <linearGradient id="ak-key-stroke-a" x1="7" y1="7" x2="35.5" y2="33.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.16" />
     </linearGradient>
-    <linearGradient id="lgPitchDockRim" x1="8" y1="38" x2="56" y2="55" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#64748B" stop-opacity="0.3" />
+    <linearGradient id="ak-key-stroke-dev" x1="28" y1="28" x2="57" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D1FAE5" stop-opacity="0.36" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.2" />
     </linearGradient>
-
-    
-    <linearGradient id="lgPitchOuterRim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82" />
-      <stop offset="35%" stop-color="#7DD3FC" stop-opacity="0.52" />
-      <stop offset="70%" stop-color="#475569" stop-opacity="0.42" />
-      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.72" />
+    <linearGradient id="ak-glyph-a" x1="0" y1="22" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF" />
+      <stop offset="45%" stop-color="#BAE6FD" />
+      <stop offset="100%" stop-color="#38BDF8" />
     </linearGradient>
+    <linearGradient id="ak-glyph-dev" x1="0" y1="23" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5" />
+      <stop offset="45%" stop-color="#A7F3D0" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <filter id="ak-shadow-back" x="0" y="0" width="46" height="46" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-color="#042F2E" flood-opacity="0.42" />
+    </filter>
+    <filter id="ak-shadow-front" x="18" y="20" width="46" height="44" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="-0.6" dy="2.2" stdDeviation="2.1" flood-color="#02060A" flood-opacity="0.62" />
+    </filter>
+    <filter id="ak-arrow-shadow" x="0" y="0" width="64" height="64" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#042F2E" flood-opacity="0.25" />
+    </filter>
   </defs>
 
-  
-  <g clip-path="url(#lg-pitch-black-clip)">
-    
-    <rect width="64" height="64" fill="url(#lgPitchBlackBase)" />
-    <rect width="64" height="64" fill="url(#lgPitchCyanSheen)" />
-    <rect width="64" height="64" fill="url(#lgPitchMintSheen)" />
+  <g clip-path="url(#ak-clip)">
+    <rect width="64" height="64" fill="url(#ak-bg)" />
+    <rect width="64" height="64" fill="url(#ak-sheen)" />
 
-    
-    <path d="M0 0H64V21C46 26.5 18 26.5 0 21V0Z" fill="url(#lgPitchDome)" />
+    <!-- Symmetric transliteration swap arrows -->
+    <g filter="url(#ak-arrow-shadow)" fill="none" stroke="#062830" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Top-right: A -> अ -->
+      <path d="M 40.80 12.40 A 10.60 10.60 0 0 1 51.36 22.01" />
+      <path d="M 53.95 18.97 L 51.37 22.26 L 48.36 19.36" />
+      <!-- Bottom-left: अ -> A -->
+      <path d="M 23.20 51.60 A 10.60 10.60 0 0 1 12.64 41.99" />
+      <path d="M 10.05 45.03 L 12.63 41.74 L 15.64 44.64" />
+    </g>
 
-    
-    <text x="17" y="29" font-family="-apple-system, BlinkMacSystemFont, &#39;SF Pro Display&#39;, &#39;Segoe UI&#39;, Roboto, sans-serif" font-size="19" font-weight="800" fill="url(#lgPitchA)" text-anchor="middle">A</text>
+    <!-- Back Keycap (Top-Left: Latin 'A') -->
+    <g filter="url(#ak-shadow-back)">
+      <!-- Keycap base / bottom lip -->
+      <rect x="7" y="7" width="28.5" height="28.5" rx="7.5" fill="#06070A" />
+      <!-- Sculpted keycap top face -->
+      <rect x="7" y="7" width="28.5" height="26.1" rx="7" fill="url(#ak-key-top-a)" stroke="url(#ak-key-stroke-a)" stroke-width="0.9" />
+      <!-- Soft top-bevel sheen -->
+      <path d="M 14 7.5 H 28.5 A 6.5 6.5 0 0 1 35 14 V 19.5 H 7.5 V 14 A 6.5 6.5 0 0 1 14 7.5 Z" fill="url(#ak-cap-sheen)" />
+    </g>
+    <!-- Pure-vector 'A' glyph (Noto Sans Bold), scaled 0.67, centered at (20.5, 19.6) -->
+    <path transform="translate(20.5 19.6) scale(0.67) translate(-32.0 -33.125)"
+          fill="url(#ak-glyph-a)"
+          d="M 37.433594 44 L 35.777344 38.953125 L 28.214844 38.953125 L 26.574219 44 L 21.621094 44 L 29.152344 22.484375 L 34.792969 22.484375 L 42.386719 44 Z M 33.230469 30.46875 C 33.144531 30.167969 33.019531 29.71875 32.855469 29.125 C 32.6875 28.523438 32.519531 27.90625 32.355469 27.28125 C 32.199219 26.648438 32.066406 26.132812 31.964844 25.734375 C 31.890625 26.195312 31.777344 26.71875 31.621094 27.3125 C 31.472656 27.898438 31.328125 28.476562 31.183594 29.046875 C 31.046875 29.621094 30.925781 30.09375 30.824219 30.46875 L 29.308594 35.125 L 34.730469 35.125 Z" />
 
-    <path d="M 27.5 23.5 H 36.5 M 33.8 20.8 L 36.7 23.5 L 33.8 26.2" fill="none" stroke="url(#lgPitchArrow)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" />
-
-    <text x="47.5" y="30" font-family="&#39;Noto Sans Devanagari&#39;, &#39;Kohinoor Devanagari&#39;, &#39;Lohit Devanagari&#39;, sans-serif" font-size="19" font-weight="800" fill="url(#lgPitchDeva)" text-anchor="middle">अ</text>
-
-    
-    <rect x="8" y="38.2" width="48" height="15.5" rx="7.75" fill="url(#lgPitchDockFill)" stroke="url(#lgPitchDockRim)" stroke-width="1.15" />
-
-    
-    <rect x="12.5" y="44" width="4" height="4" rx="2" fill="#38BDF8" />
-    <rect x="19.5" y="44" width="4" height="4" rx="2" fill="#94A3B8" />
-    <rect x="26.5" y="43.5" width="14" height="5" rx="2.5" fill="#FFFFFF" />
-    <rect x="43.5" y="44" width="8" height="4" rx="2" fill="#6EE7B7" />
+    <!-- Front Keycap (Bottom-Right: Devanagari 'अ') -->
+    <g filter="url(#ak-shadow-front)">
+      <!-- Keycap base / bottom lip -->
+      <rect x="28" y="28" width="29" height="29" rx="8" fill="#050608" />
+      <!-- Sculpted keycap top face -->
+      <rect x="28" y="28" width="29" height="26.5" rx="7.5" fill="url(#ak-key-top-dev)" stroke="url(#ak-key-stroke-dev)" stroke-width="0.95" />
+      <!-- Soft top-bevel sheen -->
+      <path d="M 35.5 28.5 H 49.5 A 7 7 0 0 1 56.5 35.5 V 41 H 28.5 V 35.5 A 7 7 0 0 1 35.5 28.5 Z" fill="url(#ak-cap-sheen)" />
+    </g>
+    <!-- Pure-vector 'अ' glyph (Noto Sans Devanagari UI Bold), scaled 0.76, centered at (42.2, 41.2) -->
+    <path transform="translate(42.2 41.2) scale(0.76) translate(-32.5 -33.875)"
+          fill="url(#ak-glyph-dev)"
+          d="M 35.152344 37.25 C 35.152344 38.742188 34.660156 39.917969 33.683594 40.78125 C 32.703125 41.648438 31.261719 42.078125 29.355469 42.078125 C 28.011719 42.078125 26.753906 41.820312 25.589844 41.296875 C 24.433594 40.777344 23.324219 39.851562 22.261719 38.515625 C 21.207031 37.183594 20.160156 35.296875 19.121094 32.859375 L 22.792969 31.453125 C 23.667969 33.734375 24.605469 35.476562 25.605469 36.671875 C 26.613281 37.871094 27.761719 38.46875 29.042969 38.46875 C 30.28125 38.46875 30.902344 37.859375 30.902344 36.640625 C 30.902344 35.640625 30.558594 34.757812 29.871094 33.984375 C 29.140625 34.152344 28.339844 34.246094 27.464844 34.265625 L 27.277344 30.875 C 28.535156 30.8125 29.390625 30.617188 29.839844 30.28125 C 30.285156 29.9375 30.511719 29.453125 30.511719 28.828125 C 30.511719 28.214844 30.296875 27.808594 29.871094 27.609375 C 29.441406 27.402344 28.964844 27.296875 28.433594 27.296875 C 27.765625 27.296875 27.128906 27.398438 26.527344 27.59375 C 25.921875 27.78125 25.328125 28.023438 24.746094 28.3125 L 23.574219 25.125 C 24.1875 24.804688 24.980469 24.5 25.949219 24.21875 C 26.917969 23.929688 27.980469 23.78125 29.136719 23.78125 C 30.96875 23.78125 32.363281 24.25 33.324219 25.1875 C 34.28125 26.125 34.761719 27.308594 34.761719 28.734375 C 34.761719 30.296875 34.1875 31.558594 33.042969 32.515625 C 33.125 32.621094 33.207031 32.714844 33.292969 32.796875 C 33.574219 32.839844 33.871094 32.871094 34.183594 32.890625 C 34.503906 32.914062 34.871094 32.921875 35.277344 32.921875 C 35.921875 32.921875 36.519531 32.886719 37.074219 32.8125 C 37.625 32.742188 38.15625 32.609375 38.667969 32.421875 L 38.667969 27.609375 L 36.621094 27.609375 L 36.621094 24.09375 L 45.964844 24.09375 L 45.964844 27.609375 L 42.964844 27.609375 L 42.964844 44 L 38.667969 44 L 38.667969 35.96875 C 38.21875 36.136719 37.753906 36.25 37.277344 36.3125 C 36.796875 36.367188 36.3125 36.390625 35.824219 36.390625 C 35.582031 36.390625 35.339844 36.382812 35.089844 36.359375 C 35.128906 36.652344 35.152344 36.949219 35.152344 37.25 Z" />
   </g>
 
-  
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="url(#lgPitchOuterRim)" stroke-width="1.5" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="url(#ak-rim)" stroke-width="1.5" />
 </svg>

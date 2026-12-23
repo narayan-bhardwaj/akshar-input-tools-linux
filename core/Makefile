@@ -1,6 +1,5 @@
-CC ?= gcc
 CXX ?= g++
-CXXFLAGS ?= -O2 -fPIC -Wall -Wextra -std=c++17 -Iinclude
+CXXFLAGS ?= -O2 -fPIC -Wall -Wextra -std=c++20 -MMD -MP -Iinclude -Iheaders
 LDFLAGS ?= -shared -lcurl -lsqlite3 -lmarisa -lpthread
 
 PREFIX ?= /usr/local
@@ -9,8 +8,12 @@ INCDIR ?= $(PREFIX)/include
 
 BUILD_DIR ?= ../build/core
 TARGET = $(BUILD_DIR)/libakshar.so
-SRCS = src/cache.cpp src/fetcher.cpp src/languages.cpp src/dictionary.cpp src/barahkhadi.cpp src/engine.cpp
+PILLAR_SRCS = src/pillars/cache.cpp src/pillars/dictionary.cpp src/pillars/fetcher.cpp src/pillars/rule_provider.cpp
+LEXICON_SRCS = src/lexicons/hi_lexicon.cpp
+RULE_SRCS = $(sort $(wildcard src/rules/*_rules.cpp))
+SRCS = src/languages.cpp src/language_registry.cpp src/scorer.cpp src/engine.cpp $(PILLAR_SRCS) $(LEXICON_SRCS) $(RULE_SRCS)
 OBJS = $(patsubst src/%.cpp,$(BUILD_DIR)/%.o,$(SRCS))
+DEPS = $(OBJS:.o=.d)
 
 all: $(TARGET)
 
@@ -21,6 +24,8 @@ $(TARGET): $(OBJS)
 $(BUILD_DIR)/%.o: src/%.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+-include $(DEPS)
 
 install: $(TARGET)
 	install -d $(DESTDIR)$(LIBDIR)

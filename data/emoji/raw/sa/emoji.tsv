@@ -1,0 +1,25 @@
+# sa: Not much optimized — curated core emojis only; falls back to emoji_en.bin for full Unicode coverage.
+happy	😊	100
+smile	😄	95
+joy	😂	90
+laugh	😂	95
+love	❤️	100
+heart	❤️	95
+like	👍	95
+ok	👌	90
+thanks	🙏	100
+thank	🙏	95
+namaste	🙏	100
+pray	🙏	90
+fire	🔥	100
+lit	🔥	90
+hot	🔥	85
+cool	😎	95
+sad	😢	100
+cry	😭	95
+angry	😠	95
+wow	😮	90
+party	🎉	95
+celebrate	🎉	95
+clap	👏	95
+star	⭐	90

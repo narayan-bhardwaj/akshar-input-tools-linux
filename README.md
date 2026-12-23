@@ -3,16 +3,15 @@
 Phonetic transliteration engine and input suite for Indian languages on Linux. Akshar Input Tools provides real-time candidate suggestions and is available in two distinct modes:
 
 1. **System-Wide Fcitx 5 Input Method (`fcitx5/`)**:
-   - Type in Hindi across any Linux application (browsers, LibreOffice, IDEs, chat apps, terminals).
-   - **Exclusively Hindi (`akshar-hi`)** — **100% Offline & Private**.
-   - Powered by a local **2.4 Lakh word MARISA Trie dictionary** and a pure algorithmic **Syllabic Engine** (Barahkhadi rules). Zero internet connection required.
+   - Type in Hindi (and additional Indic languages registered by the engine plugin) across any Linux application (browsers, LibreOffice, IDEs, chat apps, terminals).
+   - **Offline-first** — powered by a local **2.4 Lakh word MARISA Trie dictionary**, algorithmic **Syllabic Engine** (Barahkhadi rules), and shared SQLite recents cache. Optional Google Input Tools API suggestions are enabled by default and can be toggled off anytime in the GTK 4 app Preferences (`Fcitx 5 Input Method`).
    - Real-time floating vertical candidate box with accent-synced light and dark themes.
 
 2. **Standalone GTK 4 Desktop Application (`src/`)**:
    - A dedicated transliteration editor and writing notepad for desktop Linux.
-   - **Hindi**: Powered by the full offline engine (2.4L Trie + Syllabic Rules + Learned Recents) with optional Google API suggestions.
-   - **12 Other Indic Languages**: Marathi, Gujarati, Bengali, Punjabi, Tamil, Telugu, Kannada, Malayalam, Urdu, Nepali, Sanskrit, and Odia (powered by Google Input Tools API with local SQLite caching).
-   - One-click clipboard copy (`Ctrl + Shift + C`) and visual candidate engine badges (`[R]`, `[D]`, `[S]`, `[G]`).
+   - **Hindi**: Powered by the full offline engine (`AKSHAR5` MARISA Trie + Syllabic Rules + Learned Recents) with optional Google API suggestions.
+   - **23 Other Languages**: Full 24-language support across GTK 4 App and Fcitx 5 IME (12 Indic languages with Google Input Tools API + local SQLite recents cache, 22 languages with native digits, and 24 languages with emoji predictions).
+   - One-click clipboard copy (`Ctrl + Shift + C`) and visual source badges (`Recent`, `Dict`, `Rule`, `API`, `AI`, plus `+N` consensus count in GTK 4).
 
 ---
 
@@ -22,9 +21,9 @@ Phonetic transliteration engine and input suite for Indian languages on Linux. A
 
 | Component | Scope & Language Coverage | Offline / Online | Engine Mechanism |
 | :--- | :--- | :---: | :--- |
-| **Fcitx 5 IME** | **Hindi Only (`akshar-hi`)** | **100% Offline** | 2.4L MARISA Trie + C++ Syllabic Engine + Local SQLite Cache |
-| **GTK 4 App** | **Hindi** | Offline + Online | MARISA Trie + Syllabic Rules + SQLite Recents + Google API |
-| **GTK 4 App** | **12 Regional Languages** (Marathi, Gujarati, Bengali, Punjabi, Tamil, Telugu, Kannada, Malayalam, Urdu, Nepali, Sanskrit, Odia) | Online (Cached) | Google Input Tools API + Local SQLite Recents Cache |
+| **Fcitx 5 IME** | **Selected languages deployed by `setup.sh`** (plugin registers all 24 languages) | Offline-first + Optional Online | 2.4L MARISA Trie + C++ Syllabic Engine + Local SQLite Cache + toggleable Google API |
+| **GTK 4 App** | **Selected languages** (24 supported) | Offline + Online | `AKSHAR5` MARISA Trie + Syllable Rules + SQLite Recents + toggleable Google API + Emoji |
+| **GTK 4 App** | **24 Languages** (13 Google-supported incl. `hi`) | Hybrid / Cached | Weighted multi-pillar scorer + Language Readiness `%` (6-pillar UI) |
 
 ---
 
@@ -64,8 +63,8 @@ For Hindi, keystrokes are processed locally on the CPU in microseconds through a
    - Remembers previously chosen words and elevates frequently used words to Candidate #1 automatically.
    - Shared between both the Fcitx 5 IME and the GTK app.
 
-2. **Tier 2 — 2.4 Lakh Word MARISA Trie (`~/.local/share/akshar/hindi_dict.bin`) · ~3µs**:
-   - Serialized memory-mapped MARISA succinct LOUDS Trie compiled from 240,000+ distinct Hindi vocabulary words (7.4L+ phonetic keys in ~1.8 MB) with precomputed frequency weights.
+2. **Tier 2 — Per-Language MARISA Trie (`~/.local/share/akshar/dicts/<code>.bin`, e.g. `hi.bin`) · ~3µs**:
+   - Serialized memory-mapped MARISA succinct LOUDS Trie (Hindi currently compiled from 240,000+ distinct vocabulary words) with precomputed frequency weights.
    - Performs exact and prefix lookups in microseconds with zero network calls.
 
 3. **Tier 3 — Algorithmic Syllabic Engine (Barahkhadi Rules) · ~1µs**:
@@ -84,38 +83,52 @@ akshar-input-tools-linux/
 ├── assets/                     # SVG icons & GTK 4 CSS styling
 │   ├── icon.svg                # Application vector icon
 │   └── style.css               # GTK 4 suggestion box theme
-├── bin/                        # Binary launchers
-│   └── akshar-input-tools      # Dynamic environment loader & app launcher
+├── bin/                        # In-repo development launcher
+│   └── akshar-input-tools      # Repo-relative launcher (setup.sh installs a standalone copy to ~/.local/share/akshar/app)
 ├── core/                       # Native C++20 Core Engine (libakshar.so)
-│   ├── include/akshar.h        # C API header
-│   ├── src/barahkhadi.cpp      # Devanagari Syllabic state machine
-│   ├── src/cache.cpp           # SQLite3 caching layer
-│   ├── src/dictionary.cpp      # Memory-mapped MARISA Trie search engine
-│   ├── src/engine.cpp          # Candidate aggregator
-│   ├── src/fetcher.cpp         # Async cURL API client
+│   ├── include/akshar.h        # Public C API header
+│   ├── headers/                # Internal .h headers (mirrors src/)
+│   ├── src/engine.cpp          # Public C API & pipeline orchestrator
+│   ├── src/language_registry.cpp # Lazy per-language LanguagePack loader
+│   ├── src/languages.cpp       # 24-language metadata
+│   ├── src/pillars/            # Shared infra: cache, dictionary, fetcher, rule_provider
+│   ├── src/lexicons/           # Per-language fallback lexicons (hi_lexicon.cpp only for now)
+│   ├── src/rules/              # 24 per-language rule files (hi_rules.cpp active; 22 digit rules; en_rules.cpp empty)
 │   └── Makefile                # Core compilation -> build/core/
-├── data/                       # Dictionary source datasets
-│   └── raw/                    # Raw Hindi vocabulary & frequency lists
+├── data/                       # Dictionary & emoji source datasets
+│   ├── words/raw/              # 24 per-language word dataset folders (hi/ currently populated)
+│   └── emoji/raw/              # 24 per-language emoji TSV folders (16 CLDR + 8 core starter)
 ├── build/                      # Out-of-source build outputs (ignored by Git)
 │   ├── core/                   # Compiled libakshar.so & objects
-│   ├── data/                   # Compiled hindi_dict.bin MARISA Trie (~28.5 MB)
+│   ├── data/dicts/             # Compiled per-language <lang>.bin MARISA Tries (e.g. hi.bin)
+│   ├── data/emoji/             # Compiled per-language emoji_<lang>.bin AKSHAR5 tries
 │   ├── fcitx5/                 # Compiled libakshar-fcitx5.so & objects
 │   └── tools/                  # Compiled marisa_dict_compiler binary
 ├── fcitx5/                     # Native Fcitx 5 C++ Plugin
 │   ├── addon/akshar.conf       # Fcitx 5 addon definition
-│   ├── inputmethod/            # Hindi input method configuration
-│   ├── src/                    # Fcitx 5 engine & state C++ sources
+│   ├── headers/                # Fcitx 5 plugin .h headers
+│   ├── inputmethod/            # Input method configuration
+│   ├── src/                    # Fcitx 5 engine & state .cpp sources
 │   ├── themes/                 # Vertical candidate themes (Light & Dark)
 │   └── Makefile                # Plugin build rules -> build/fcitx5/
 ├── src/                        # GTK 4 Desktop Application (Python 3)
+│   ├── __init__.py
 │   ├── app.py                  # GTK Application entry & style loader
 │   ├── engine.py               # Ctypes bridge to libakshar.so
-│   ├── languages.py            # 13 Indic language definitions
-│   ├── popover.py              # Real-time floating suggestion box
-│   └── window.py               # Editor window & controls
+│   ├── lang_manager.py         # Multi-language config, pillar status & safe asset cleanup
+│   ├── languages.py            # 24 language definitions
+│   ├── main.py                 # App launcher module
+│   ├── popover.py              # Floating suggestion list & horizontal emoji bar
+│   └── window.py               # Editor window, Preferences & per-language controls
+├── tests/                      # C++ core & Python unit tests
 ├── tools/                      # Offline build tools
-│   ├── build_dictionary.py     # Compiles raw dataset -> build/data/hindi_dict.bin
-│   └── marisa_dict_compiler.cpp# MARISA binary trie serializer
+│   ├── build_dictionary.py     # Compiles data/words/raw/<code>/ -> build/data/dicts/<code>.bin
+│   ├── build_emoji_dict.py     # Compiles data/emoji/raw/<code>/ -> build/data/emoji/emoji_<code>.bin
+│   └── marisa_dict_compiler.cpp# AKSHAR5 MARISA binary trie serializer
+├── main.py                     # Thin repository launcher delegating to src.main
+├── Containerfile               # Ubuntu 24.04 dev/test container definition
+├── akshar-input-tools.desktop  # Desktop entry template
+├── LICENSE
 └── setup.sh                    # Unified setup & maintenance suite (v3.11)
 ```
 
@@ -133,7 +146,7 @@ chmod +x setup.sh
 ```
 
 The interactive menu features:
-- **Arrow-Key Navigation**: Use `↑` / `↓` or `k` / `j` to browse, `Enter` to select, or press shortcut keys directly (`1`, `2`, `3`, `4`, `s`, `q`).
+- **Arrow-Key Navigation**: Use `↑` / `↓` or `k` / `j` to browse, `Enter` to select, or press shortcut keys directly (`1`, `2`, `3`, `4`, `5`, `s`, `q`).
 - **Upfront Preferences**: Asks preferences (package removal, cache purge, summary tables) **before** execution starts.
 - **Single Continuous Progress Bar**: All operations run quietly on a single animated line from 0% to 100%.
 - **Live Status Dashboard**: Displays real-time status of installed components, Fcitx 5 daemon, and dictionary health.
@@ -165,8 +178,25 @@ You can run any operation directly using CLI flags:
 # Clear transliteration SQLite cache:
 ./setup.sh --clear-cache
 
-# Uninstallation:
+# Manage language readiness % & 6-pillar status:
+./setup.sh --lang-status
+./setup.sh --lang-status hi
+
+# Build dictionary / emoji dictionaries / core / plugin:
+./setup.sh --build-dict --lang hi
+./setup.sh --build-emoji --lang all
+./setup.sh --build-core
+./setup.sh --build-fcitx
+
+# Uninstallation / cleanup:
+./setup.sh --uninstall-gtk
+./setup.sh --uninstall-fcitx
+./setup.sh --uninstall-system-fcitx
 ./setup.sh --uninstall-all
+./setup.sh --restart-fcitx
+./setup.sh --clean
+
+# Run `./setup.sh --help` for all flags (`--gtk-langs`, `--fcitx-langs`, `--purge-data`, `-y`, etc.).
 ```
 
 ---
@@ -206,10 +236,10 @@ You can run any operation directly using CLI flags:
 | **`Super + Space`** | System-Wide | Switch between US Keyboard & Akshar Hindi IME |
 | **`Ctrl + G` / `F12`** | System-Wide & App | Toggle Transliteration ON / OFF |
 | **`Space`** | Candidate Box | Commit Candidate #1 and insert space |
-| **`1` – `5`** | Candidate Box | Commit that numbered candidate directly |
+| **`1` – `9` / `0`** | Candidate Box | Commit candidates #1–#10 directly |
 | **`↓` / `↑`** | Candidate Box | Navigate through suggestions |
-| **`Enter`** | Candidate Box | Commit highlighted candidate |
-| **`Escape`** | Candidate Box | Dismiss suggestions & keep raw English word |
+| **`Enter`** | Candidate Box | Commit highlighted candidate + space (triggers inline emoji bar; no newline) |
+| **`Escape`** | Candidate Box | Dismiss suggestions & keep raw English word (+ trailing space) |
 | **`Ctrl + Shift + C`** | GTK 4 App | Copy all editor text to clipboard |
 
 ---
@@ -238,7 +268,7 @@ You can run any operation directly using CLI flags:
 
 ### Supported Distributions:
 - **Arch Linux / Manjaro / CachyOS / EndeavourOS** (`pacman`)
-- **Debian / Ubuntu / Linux Mint / Pop!_OS** (`apt`)
+- **Debian 13+ / Ubuntu 24.04+ / Linux Mint 22+ / Pop!_OS 24.04+** (`apt` — GTK 4 Preferences/About dialogs require Libadwaita >= 1.5)
 - **Fedora / RHEL / AlmaLinux / Rocky** (`dnf`)
 - **openSUSE Tumbleweed / Leap** (`zypper`)
 

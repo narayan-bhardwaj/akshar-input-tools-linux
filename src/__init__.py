@@ -1,3 +1,3 @@
 """
-Google Input Tools for Linux.
+Akshar Input Tools for Linux.
 """

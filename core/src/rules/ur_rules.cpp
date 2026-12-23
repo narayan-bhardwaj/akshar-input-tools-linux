@@ -1,0 +1,11 @@
+#include "rules/ur_rules.h"
+#include "rules/digit_util.h"
+
+namespace akshar::rules {
+
+std::vector<std::string> transliterateUrdu(const std::string &word, int maxCandidates) {
+    static const char *DIGITS[10] = {"۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"};
+    return mapAsciiDigits(word, maxCandidates, DIGITS);
+}
+
+} // namespace akshar::rules

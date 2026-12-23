@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-label="AI model colorful glyph">
+  <title>AI Model Colorful Glyph 64x64</title>
+  <defs>
+    <linearGradient id="aiGlyphGrad" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+  </defs>
+  <path d="M32 6L38.2 24.8L57 31L38.2 37.2L32 56L25.8 37.2L7 31L25.8 24.8L32 6Z" fill="url(#aiGlyphGrad)" />
+  <circle cx="50" cy="14" r="4" fill="#C084FC" />
+  <circle cx="15" cy="49" r="2.8" fill="#818CF8" />
+</svg>

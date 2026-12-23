@@ -1,6 +1,9 @@
+/**
+ * Registers all 24 Akshar input methods with Fcitx 5 and forwards key/reset events
+ * to each InputContext's AksharState property.
+ */
 #include "akshar_engine.h"
 #include <fcitx/addonmanager.h>
-#include <unordered_map>
 
 namespace akshar {
 
@@ -9,11 +12,13 @@ AksharEngine::AksharEngine(fcitx::Instance *instance)
       factory_([this](fcitx::InputContext &ic) {
           return new AksharState(this, &ic);
       }),
-      coreHandle_(akshar_engine_create(nullptr)) {
+      coreHandle_(akshar_engine_create(nullptr)),
+      aliveFlag_(std::make_shared<std::atomic<bool>>(true)) {
     instance_->inputContextManager().registerProperty("aksharState", &factory_);
 }
 
 AksharEngine::~AksharEngine() {
+    aliveFlag_->store(false, std::memory_order_release);
     if (coreHandle_) {
         akshar_engine_destroy(coreHandle_);
         coreHandle_ = nullptr;

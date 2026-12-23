@@ -1,42 +1,129 @@
 /* Akshar Input Tools Linux Theme - Adaptive Light & Dark Mode */
 
-/* Fallback accent color definitions if not provided by Libadwaita */
-@define-color accent_bg_color #3584e4;
-@define-color accent_fg_color #ffffff;
-
 .main-window {
-    background-color: @theme_bg_color;
+    background-color: @window_bg_color;
 }
 
-/* Text Editor */
-.editor-view {
-    font-size: 16px;
-    line-height: 1.6;
-    padding: 18px;
-    font-family: "Noto Sans", "Noto Sans Devanagari", "Lohit Devanagari", sans-serif;
+/* Text Editor Card & Typing Surface */
+.editor-shell {
+    padding: 12px 16px 10px 16px;
+}
+
+.editor-card {
+    border-radius: 10px;
+    border: 1px solid alpha(currentColor, 0.14);
+    background-color: @view_bg_color;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.editor-card:focus-within {
+    border-color: alpha(@accent_bg_color, 0.65);
+    box-shadow: 0 0 0 2px alpha(@accent_bg_color, 0.14), 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.dark-theme .editor-card {
+    border-color: rgba(255, 255, 255, 0.10);
+    background-color: rgba(255, 255, 255, 0.035);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+}
+
+.dark-theme .editor-card:focus-within {
+    border-color: alpha(@accent_bg_color, 0.72);
+    box-shadow: 0 0 0 2px alpha(@accent_bg_color, 0.18), 0 6px 22px rgba(0, 0, 0, 0.42);
+}
+
+.editor-scroller {
+    background: transparent;
+}
+
+.editor-view,
+.editor-view > text {
+    font-size: 17px;
+    line-height: 1.65;
+    background: transparent;
+    font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Nastaliq Urdu", "Lohit Devanagari", sans-serif;
     caret-color: @accent_bg_color;
 }
 
-/* Base Floating Suggestion Box Overlay */
+/* Base Floating Suggestion Box Overlay (with fallback surface colors) */
+/* Hardcoded concentric corner radii: outer box 4px - 2px border = 2px inner selection */
 .suggestion-box-overlay,
-.suggestion-popover,
-.suggestion-popover > contents {
-    padding: 6px;
+.suggestion-popover {
+    padding: 4px;
     border-radius: 4px;
+    background-color: @window_bg_color;
     border: 2px solid @accent_bg_color;
     min-width: 190px;
-    transition: all 150ms ease-out;
+    transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .suggestion-list {
     background: transparent;
 }
 
-.suggestion-row {
-    border-radius: 4px;
-    margin: 2px 0;
+.suggestion-box-overlay.emoji-mode,
+.suggestion-popover.emoji-mode {
     padding: 3px 4px;
-    transition: background-color 100ms ease, transform 60ms ease;
+    min-width: 0;
+    border-width: 2px;
+    border-radius: 4px;
+}
+
+.emoji-bar {
+    background: transparent;
+}
+
+button.emoji-btn,
+button.emoji-btn:hover,
+button.emoji-btn:active,
+button.emoji-btn:focus,
+button.emoji-btn:focus-visible {
+    padding: 2px 6px;
+    margin: 0;
+    min-width: 30px;
+    min-height: 28px;
+    border: none;
+    border-radius: 2px;
+    outline: none;
+    background-image: none;
+    background-color: transparent;
+    box-shadow: none;
+    font-size: 17px;
+    line-height: 1.1;
+    transition: background-color 100ms ease;
+}
+
+.dark-theme button.emoji-btn:hover:not(.emoji-selected) {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.light-theme button.emoji-btn:hover:not(.emoji-selected) {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+button.emoji-btn.emoji-selected,
+button.emoji-btn.emoji-selected:hover,
+button.emoji-btn.emoji-selected:active,
+button.emoji-btn.emoji-selected:focus,
+button.emoji-btn.emoji-selected:focus-visible {
+    background-image: none;
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+    border-radius: 2px;
+}
+
+list.suggestion-list > row.suggestion-row,
+list.suggestion-list > row.suggestion-row:hover,
+list.suggestion-list > row.suggestion-row:active,
+list.suggestion-list > row.suggestion-row:focus,
+list.suggestion-list > row.suggestion-row:focus-visible,
+.suggestion-row {
+    border-radius: 2px;
+    outline: none;
+    margin: 1px 0;
+    padding: 3px 4px;
+    transition: background-color 100ms ease, color 100ms ease;
 }
 
 /* Badge styling for candidate numbers (1, 2, 3...) */
@@ -51,7 +138,7 @@
 .suggestion-text {
     font-size: 15px;
     font-weight: 500;
-    font-family: "Noto Sans Devanagari", "Lohit Devanagari", sans-serif;
+    font-family: "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Nastaliq Urdu", "Lohit Devanagari", sans-serif;
 }
 
 /* Suffix Source Indicator Badges on the right */
@@ -61,42 +148,28 @@
     margin-left: 14px;
     padding: 2px 7px;
     border-radius: 4px;
-    transition: all 100ms ease;
+    transition: background-color 100ms ease, color 100ms ease;
     letter-spacing: 0.2px;
 }
 
-.google-icon-suffix {
-    margin-left: 8px;
-    opacity: 0.95;
+.source-badge-recent {
+    border: 1px solid rgba(245, 158, 11, 0.35);
 }
 
-.cache-icon-suffix {
-    margin-left: 8px;
-    opacity: 0.95;
+.source-badge-dict {
+    border: 1px solid rgba(46, 194, 126, 0.35);
 }
 
-/* Section Header (Google API Heading) */
-.suggestion-section-header-row {
-    background: transparent;
-    padding: 0;
-    margin: 0;
+.source-badge-rule {
+    border: 1px solid rgba(148, 163, 184, 0.3);
 }
 
-.suggestion-section-header-row:hover {
-    background: transparent;
+.source-badge-google {
+    border: 1px solid rgba(53, 132, 228, 0.35);
 }
 
-.suggestion-section-header {
-    margin-top: 6px;
-    margin-bottom: 4px;
-    padding: 4px 8px 2px 8px;
-}
-
-.google-api-heading-label {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
+.source-badge-ai {
+    border: 1px solid rgba(168, 85, 247, 0.38);
 }
 
 /* ========================================================================== */
@@ -104,8 +177,7 @@
 /* ========================================================================== */
 
 .dark-theme .suggestion-box-overlay,
-.dark-theme .suggestion-popover,
-.dark-theme .suggestion-popover > contents {
+.dark-theme .suggestion-popover {
     background-color: #000000;
     border: 2px solid @accent_bg_color;
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.6);
@@ -115,10 +187,7 @@
     background-color: #1a1a24;
 }
 
-.dark-theme .suggestion-row:hover:not(.selected-row) .suggestion-text {
-    color: #ffffff;
-}
-
+.dark-theme .suggestion-row:hover:not(.selected-row) .suggestion-text,
 .dark-theme .suggestion-row:hover:not(.selected-row) .source-label {
     color: #ffffff;
 }
@@ -128,23 +197,18 @@
     background-color: rgba(255, 255, 255, 0.08);
 }
 
-.dark-theme .suggestion-badge.google-badge {
-    color: #60a5fa;
-    background-color: rgba(96, 165, 250, 0.16);
-}
-
-.dark-theme .suggestion-badge.cache-badge {
-    color: #f59e0b;
-    background-color: rgba(245, 158, 11, 0.16);
-}
-
 .dark-theme .suggestion-text {
     color: #f1f5f9;
 }
 
-.dark-theme .suggestion-row.selected-row {
+.dark-theme list.suggestion-list > row.suggestion-row.selected-row,
+.dark-theme .suggestion-row.selected-row,
+.dark-theme list.suggestion-list > row.suggestion-row:selected,
+.dark-theme list.suggestion-list > row.suggestion-row:selected:hover {
     background-color: @accent_bg_color;
     color: @accent_fg_color;
+    border-radius: 2px;
+    outline: none;
 }
 
 .dark-theme .suggestion-row.selected-row .suggestion-badge {
@@ -170,6 +234,7 @@
 
 .dark-theme .suggestion-row.selected-row .source-badge {
     background-color: transparent;
+    border-color: transparent;
     box-shadow: none;
 }
 
@@ -181,21 +246,12 @@
     opacity: 1.0;
 }
 
-.dark-theme .suggestion-section-header {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.dark-theme .google-api-heading-label {
-    color: #94a3b8;
-}
-
 /* ========================================================================== */
 /* LIGHT THEME STYLING                                                        */
 /* ========================================================================== */
 
 .light-theme .suggestion-box-overlay,
-.light-theme .suggestion-popover,
-.light-theme .suggestion-popover > contents {
+.light-theme .suggestion-popover {
     background-color: #ffffff;
     border: 2px solid @accent_bg_color;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -205,36 +261,28 @@
     background-color: #e2e8f0;
 }
 
-.light-theme .suggestion-row:hover:not(.selected-row) .suggestion-text {
-    color: #0f172a;
-}
-
+.light-theme .suggestion-row:hover:not(.selected-row) .suggestion-text,
 .light-theme .suggestion-row:hover:not(.selected-row) .source-label {
     color: #0f172a;
 }
- 
+
 .light-theme .suggestion-badge {
     color: #64748b;
     background-color: #f1f5f9;
-}
-
-.light-theme .suggestion-badge.google-badge {
-    color: #1a73e8;
-    background-color: rgba(26, 115, 232, 0.12);
-}
-
-.light-theme .suggestion-badge.cache-badge {
-    color: #d97706;
-    background-color: rgba(217, 119, 6, 0.12);
 }
 
 .light-theme .suggestion-text {
     color: #0f172a;
 }
 
-.light-theme .suggestion-row.selected-row {
+.light-theme list.suggestion-list > row.suggestion-row.selected-row,
+.light-theme .suggestion-row.selected-row,
+.light-theme list.suggestion-list > row.suggestion-row:selected,
+.light-theme list.suggestion-list > row.suggestion-row:selected:hover {
     background-color: @accent_bg_color;
     color: @accent_fg_color;
+    border-radius: 2px;
+    outline: none;
 }
 
 .light-theme .suggestion-row.selected-row .suggestion-badge {
@@ -260,6 +308,7 @@
 
 .light-theme .suggestion-row.selected-row .source-badge {
     background-color: transparent;
+    border-color: transparent;
     box-shadow: none;
 }
 
@@ -270,23 +319,21 @@
     font-weight: 600;
     opacity: 1.0;
 }
- 
-.light-theme .suggestion-section-header {
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.light-theme .google-api-heading-label {
-    color: #64748b;
-}
 
 /* Default Fallback when theme class is not yet attached */
-.suggestion-row.selected-row {
+list.suggestion-list > row.suggestion-row.selected-row,
+.suggestion-row.selected-row,
+list.suggestion-list > row.suggestion-row:selected,
+list.suggestion-list > row.suggestion-row:selected:hover {
     background-color: @accent_bg_color;
     color: @accent_fg_color;
+    border-radius: 2px;
+    outline: none;
 }
 
 .suggestion-row.selected-row .source-badge {
     background-color: transparent;
+    border-color: transparent;
     box-shadow: none;
 }
 
@@ -300,19 +347,97 @@
 
 /* Header & Status Bar */
 .status-bar {
-    padding: 6px 14px;
+    padding: 8px 16px;
     font-size: 12px;
-    opacity: 0.8;
-    border-top: 1px solid alpha(@borders, 0.5);
-    background-color: alpha(@theme_bg_color, 0.8);
+    border-top: 1px solid alpha(currentColor, 0.10);
+    background-color: alpha(@window_bg_color, 0.96);
+}
+
+.dark-theme .status-bar {
+    border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.status-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
 }
 
 .badge-active {
-    font-weight: 600;
     color: #2ec27e;
+    background-color: rgba(46, 194, 126, 0.14);
+    border: 1px solid rgba(46, 194, 126, 0.30);
 }
 
 .badge-paused {
-    font-weight: 600;
     color: #e5a50a;
+    background-color: rgba(229, 165, 10, 0.14);
+    border: 1px solid rgba(229, 165, 10, 0.30);
+}
+
+.kbd-chip {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background-color: alpha(currentColor, 0.08);
+    border: 1px solid alpha(currentColor, 0.16);
+    color: alpha(currentColor, 0.85);
+}
+
+.kbd-desc {
+    font-size: 11px;
+    color: alpha(currentColor, 0.62);
+}
+
+.status-stats {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: alpha(currentColor, 0.72);
+    background-color: alpha(currentColor, 0.06);
+}
+
+/* Multi-language 6-pillar readiness UI (Adw 1.5 compatible) */
+.pillar-card {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid alpha(currentColor, 0.14);
+    background-color: alpha(@window_bg_color, 0.72);
+    margin: 6px 0;
+}
+
+.pillar-card-title {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.pillar-row-label {
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.pillar-row-detail {
+    font-size: 12px;
+    opacity: 0.78;
+}
+
+.pillar-dot-yes {
+    color: #2ec27e;
+    font-weight: 700;
+}
+
+.pillar-dot-no {
+    color: alpha(currentColor, 0.42);
+    font-weight: 700;
+}
+
+.lang-sync-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2ec27e;
 }

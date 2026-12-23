@@ -2,6 +2,7 @@
 #define AKSHAR_H
 
 #include <stddef.h>
+#include <stdint.h>
 #include <stdbool.h>
 
 #ifdef __cplusplus
@@ -26,6 +27,53 @@ typedef struct AksharLanguage {
     const char *code;      // e.g. "hi"
     const char *name;      // e.g. "Hindi (हिंदी)"
 } AksharLanguage;
+
+// Readiness level for each transliteration pillar
+typedef enum AksharPillarState {
+    AKSHAR_PILLAR_MISSING = 0,
+    AKSHAR_PILLAR_BASIC   = 1,
+    AKSHAR_PILLAR_READY   = 2
+} AksharPillarState;
+
+// Static status descriptor for a single pillar (do not free detail)
+typedef struct AksharPillarInfo {
+    AksharPillarState state;
+    const char *detail;
+} AksharPillarInfo;
+
+// Runtime 5-pillar readiness status for a language (do not free strings)
+typedef struct AksharLanguageStatus {
+    const char *lang_code;
+    AksharPillarInfo cache;
+    AksharPillarInfo dict;
+    AksharPillarInfo rules;
+    AksharPillarInfo google;
+    AksharPillarInfo ai;
+} AksharLanguageStatus;
+
+// Per-language quantitative metrics used to compute Language Readiness Score
+typedef struct AksharLanguageMetrics {
+    uint32_t cache_word_count;   // SQLite rows stored for this language
+    uint32_t dict_word_count;    // Unique words (AKSHAR5) or fallback lexicon key count
+    uint8_t dict_is_binary;      // 1 if AKSHAR5 binary dictionary loaded, else 0
+    uint8_t rule_detail_tier;    // 0=none, 1=native digits only, 2=basic phonetic, 3=full rules
+    uint8_t google_supported;    // 1 if supported & fetcher ready
+    uint8_t ai_tier;             // 0=none, 1=model stub present, 2=small LLM, 3=full LLM
+    uint8_t emoji_tier;          // 0=none, 1=curated starter TSV, 2=full Unicode CLDR
+    uint8_t has_native_digits;   // 1 if language has native digit mapping
+} AksharLanguageMetrics;
+
+// Ranked candidate with highest-weight source badge and pillar agreement count (score kept internal)
+typedef struct AksharRankedCandidate {
+    char *text;
+    char *primary_source;        // "recent", "dict", "rule", "google", or "ai"
+    uint32_t agree_count;        // Number of distinct pillars proposing this word
+} AksharRankedCandidate;
+
+typedef struct AksharRankedCandidates {
+    AksharRankedCandidate *items;
+    size_t count;
+} AksharRankedCandidates;
 
 /**
  * Initialize a new AksharEngine instance.
@@ -68,15 +116,63 @@ bool akshar_dictionary_load_file(AksharEngine *engine,
                                  const char *file_path);
 
 /**
- * Load MARISA trie dictionary file (e.g. hindi_dict.bin) into Pillar 2.
+ * Load MARISA trie dictionary file (e.g. hi.bin; legacy hindi_dict.bin also searched) into Pillar 2.
  * If bin_path is NULL, automatically searches standard paths (~/.local/share/akshar, etc.).
  */
 bool akshar_dictionary_load_binary(AksharEngine *engine, const char *bin_path);
 
 /**
- * Returns true if the 2.4 Lakh word MARISA Trie is active and loaded.
+ * Returns true if an AKSHAR5 MARISA Trie binary dictionary is loaded for Hindi.
  */
 bool akshar_dictionary_is_loaded(AksharEngine *engine);
+
+/**
+ * Load a MARISA trie dictionary file for a specific language code (e.g. "hi", "mr", "ur").
+ * If bin_path is NULL or empty, searches standard per-language pack paths.
+ */
+bool akshar_dictionary_load_binary_for_lang(AksharEngine *engine,
+                                            const char *lang_code,
+                                            const char *bin_path);
+
+/**
+ * Returns true if a MARISA trie dictionary is loaded for the specified language code.
+ */
+bool akshar_dictionary_is_loaded_for_lang(AksharEngine *engine,
+                                          const char *lang_code);
+
+/**
+ * Populate runtime 5-pillar readiness status for the specified language code.
+ * Returned string pointers inside out_status are static literals (do not free).
+ * @return true if out_status was populated for a valid supported language.
+ */
+bool akshar_get_pillar_status(AksharEngine *engine,
+                              const char *lang_code,
+                              AksharLanguageStatus *out_status);
+
+/**
+ * Populate quantitative per-language pillar metrics for Language Readiness Score calculation.
+ */
+bool akshar_get_language_metrics(AksharEngine *engine,
+                                 const char *lang_code,
+                                 AksharLanguageMetrics *out_metrics);
+
+/**
+ * Rank candidates for a word using weighted multi-pillar frequency scoring + consensus bonus.
+ * When locked_first is non-empty (e.g. during async Google API arrival), that candidate stays
+ * pinned at index 0 while indices 1..N-1 are ranked. Caller must free with akshar_free_ranked_candidates().
+ */
+AksharRankedCandidates *akshar_rank_candidates_for_word(AksharEngine *engine,
+                                                        const char *lang_code,
+                                                        const char *word,
+                                                        bool use_cache,
+                                                        bool use_dict,
+                                                        bool use_rules,
+                                                        const char *const *google_items,
+                                                        size_t google_count,
+                                                        const char *locked_first,
+                                                        int max_candidates);
+
+void akshar_free_ranked_candidates(AksharRankedCandidates *candidates);
 
 /**
  * Unified offline transliteration (Pillar 2 Dictionary Trie + Pillar 1 Pure Rules).
@@ -167,9 +263,28 @@ void akshar_learn_word(AksharEngine *engine,
                       const char *chosen_candidate);
 
 /**
+ * Clear all learned recents and cached suggestions from the shared SQLite cache.
+ * Safe to invoke while other Akshar processes (e.g. Fcitx 5 daemon) have the DB open.
+ * @return true if the cache table was cleared successfully.
+ */
+bool akshar_clear_cache(AksharEngine *engine);
+
+/**
  * Free memory allocated for AksharCandidates.
  */
 void akshar_free_candidates(AksharCandidates *candidates);
+
+/**
+ * Query per-language emoji dictionary (AKSHAR5 emoji_<code>.bin with emoji_en.bin fallback).
+ * Returns instant offline emoji suggestions for a Roman or native word.
+ * Always returns a non-NULL AksharCandidates* (empty struct on invalid/empty input or max_candidates <= 0,
+ * unless memory allocation fails).
+ * Caller MUST free the returned structure using akshar_free_candidates().
+ */
+AksharCandidates *akshar_get_emoji_suggestions(AksharEngine *engine,
+                                               const char *lang_code,
+                                               const char *word,
+                                               int max_candidates);
 
 /**
  * Get the list of all supported Indic languages.
